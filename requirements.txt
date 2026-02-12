@@ -1,0 +1,15 @@
+# TopSpin Python API Wrapper Requirements
+# Python 3.8+
+
+# TopSpin API package - will be installed from TopSpin installation
+# bruker_nmr_api is available at: D:/topspin/python/examples/bruker_nmr_api-2.1.0-py3-none-any.whl
+# Install with: uv pip install D:/topspin/python/examples/bruker_nmr_api-2.1.0-py3-none-any.whl
+
+# Core dependencies for data processing
+numpy>=1.20.0
+xarray>=0.20.0
+matplotlib>=3.5.0
+adjustText>=0.8
+
+# For development
+pytest>=7.0.0
