@@ -254,8 +254,15 @@ def main():
     print("Initializing TopSpin API...")
     api = TopSpinAPI(topspin_path="D:/topspin")
 
-    print(f"TopSpin version: {api.get_version()}")
-    print(f"TopSpin installation: {api.get_installation_directory()}")
+    try:
+        print(f"TopSpin version: {api.get_version()}")
+        print(f"TopSpin installation: {api.get_installation_directory()}")
+    except Exception as e:
+        print(f"Note: Could not connect to running TopSpin instance.")
+        print(f"Error: {e}")
+        print("\nIMPORTANT: TopSpin must be RUNNING to use the Python API.")
+        print("Please start TopSpin first, then run this script.")
+        return
 
     # Get current dataset info
     dataset_info = api.get_current_dataset_info()

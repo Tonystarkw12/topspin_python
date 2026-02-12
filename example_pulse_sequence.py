@@ -29,8 +29,15 @@ def example_open_pulse_sequence():
     api = TopSpinAPI(topspin_path="D:/topspin")
 
     # Get TopSpin version info
-    print(f"TopSpin version: {api.get_version()}")
-    print(f"TopSpin installation: {api.get_installation_directory()}")
+    try:
+        print(f"TopSpin version: {api.get_version()}")
+        print(f"TopSpin installation: {api.get_installation_directory()}")
+    except Exception as e:
+        print(f"Note: Could not connect to running TopSpin instance.")
+        print(f"Error: {e}")
+        print("\nIMPORTANT: TopSpin must be RUNNING to use the Python API.")
+        print("Please start TopSpin first, then run this script.")
+        return
 
     # Check current dataset
     dataset_info = api.get_current_dataset_info()
@@ -62,23 +69,36 @@ def example_open_pulse_sequence():
 
 
 def example_open_pulse_sequence_in_experiment():
-    """Example: Open pulse sequence for a specific experiment."""
+    """Example: Open pulse sequence for an experiment."""
     print("\n" + "="*70)
     print("Example 2: Open pulse sequence for an experiment")
     print("="*70)
 
     # Initialize TopSpin API
+    print("Initializing TopSpin API...")
     api = TopSpinAPI(topspin_path="D:/topspin")
 
+    try:
+        print(f"TopSpin version: {api.get_version()}")
+    except Exception as e:
+        print(f"Note: Could not connect to running TopSpin instance.")
+        print(f"Error: {e}")
+        print("\nIMPORTANT: TopSpin must be RUNNING to use the Python API.")
+        print("Please start TopSpin first, then run this script.")
+        return
+
     # Example experiment path
+    # Note: Modify this to your actual experiment path
     experiment_path = "D:/topspin/examdata/Cyclosporine/1"
 
     if Path(experiment_path).exists():
         print(f"Opening pulse sequence for experiment: {experiment_path}")
-        success = api.open_pulse_sequence_in_experiment(experiment_path)
+        print("Note: Actual pulse program files may be precompiled (pulseprogram.precomp)")
+        print("Use TopSpin's edpul command to open the pulse sequence editor")
+        success = api.execute_topspin_command("edpul")
 
         if success:
-            print("✓ Pulse sequence opened successfully!")
+            print("✓ Pulse sequence editor opened!")
         else:
             print("✗ Failed to open pulse sequence.")
     else:

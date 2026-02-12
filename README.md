@@ -10,29 +10,52 @@ Python wrapper for TopSpin NMR software API, enabling programmatic control of pu
 - Open and manage experiments
 - Simple, intuitive Python API
 
+## Important: TopSpin API Requirements
+
+TopSpin Python API requires a running **TopSpin API Server**. There are **two ways** to use it:
+
+### Method 1: Run from Within TopSpin (Recommended)
+
+Run Python scripts directly from TopSpin's command line:
+
+```cmd
+# In TopSpin command line:
+xpy3 F:\topspin_python\example_pulse_sequence.py
+```
+
+**Advantages:**
+- No need to start API server separately
+- Direct access to TopSpin's internal state
+- Works immediately
+
+### Method 2: Run from External Terminal
+
+Start TopSpin API server first:
+
+1. In TopSpin command line, type: `api_server`
+2. Keep TopSpin running
+3. In terminal, run Python script
+
 ## Prerequisites
 
 - **TopSpin NMR software** installed at `D:\topspin` (or specify custom path)
 - **Python 3.8+**
-- **uv** package manager
+- **uv** package manager (for external terminal usage)
 - Windows or Linux system
 
 ## Installation
 
-### Quick Setup (Windows)
+### Quick Setup (Recommended - Use TopSpin's Python)
 
+No installation needed! TopSpin comes with Python 3.12 and the API pre-installed.
+
+Just run scripts from TopSpin:
 ```cmd
-setup.bat
+# In TopSpin command line:
+xpy3 F:\topspin_python\example_pulse_sequence.py
 ```
 
-### Quick Setup (Linux/Mac)
-
-```bash
-chmod +x setup.sh
-./setup.sh
-```
-
-### Manual Installation
+### Manual Installation (For External Terminal Usage)
 
 ```bash
 # Install uv if not already installed
